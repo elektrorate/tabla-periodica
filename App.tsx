@@ -27,48 +27,57 @@ const App: React.FC = () => {
 
 
   return (
-    <div className="min-h-screen w-full bg-gray-100 text-gray-900 p-4 md:p-8 overflow-hidden">
-      <header className="text-center mb-8">
-        <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-teal-400">
-          Tabla Periódica de los Elementos más usados en Cerámica
+    <div className="min-h-screen w-full bg-gray-100 text-gray-900 p-3 md:p-6 lg:p-8 overflow-x-hidden">
+      <header className="text-center mb-6 md:mb-10 px-2">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-teal-400 leading-tight">
+          Tabla Periódica
+          <span className="block text-lg sm:text-xl md:text-3xl text-gray-700 font-medium mt-1">Cerámica y Alfarería</span>
         </h1>
-        <p className="mt-2 text-gray-600">Haz clic en un elemento para ver sus detalles o filtra por categoría</p>
-        <p className="mt-4 text-sm text-gray-500 max-w-3xl mx-auto">
-          En esta aplicación te mostramos solo una selección de elementos de la tabla periódica: aquellos que se usan con más frecuencia en la industria cerámica, en talleres artesanales y en el trabajo de ceramistas. No es una tabla periódica completa, sino una versión enfocada en los elementos relevantes para formular pastas, esmaltes y engobes.
+        <p className="mt-3 text-sm md:text-base text-gray-600">Haz clic en un elemento para ver sus propiedades</p>
+        <p className="mt-4 text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          Esta herramienta interactiva destaca los elementos químicos fundamentales en la formulación de pastas, esmaltes y engobes cerámicos.
         </p>
       </header>
       
-      <main className="relative flex flex-col lg:flex-row gap-8 items-start justify-center">
-        <div className="w-full lg:w-auto">
+      <main className="relative flex flex-col lg:flex-row gap-6 lg:gap-8 items-start justify-center max-w-[1600px] mx-auto">
+        <div className="w-full flex-1 min-w-0">
           <PeriodicTable 
             elements={ELEMENTS_DATA} 
             onSelectElement={handleSelectElement} 
             selectedSymbol={selectedElement?.symbol}
             activeFilter={activeFilter}
           />
-          <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 justify-center">
-            <button
-              className={`flex items-center gap-2 p-1.5 rounded-md transition-all duration-200 ease-in-out focus:outline-none ring-2 ring-transparent
-                ${activeFilter === null ? 'bg-gray-300 ring-teal-500' : 'bg-white hover:bg-gray-200 shadow-sm border border-gray-200'}
-              `}
-              onClick={() => setActiveFilter(null)}
-              aria-pressed={activeFilter === null}
-            >
-              <span className="text-sm text-gray-800">Ver Todos</span>
-            </button>
-            {Object.keys(CATEGORY_COLORS).map((category) => (
-              <button 
-                key={category} 
-                className={`flex items-center gap-2 p-1.5 rounded-md transition-all duration-200 ease-in-out focus:outline-none ring-2 ring-transparent
-                  ${activeFilter === category ? 'bg-gray-300 ring-teal-500' : 'bg-white hover:bg-gray-200 shadow-sm border border-gray-200'}
+          
+          <div className="mt-6 md:mt-8">
+            <p className="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wider text-center lg:text-left">Filtrar por categoría:</p>
+            <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
+              <button
+                className={`flex items-center gap-2 px-3 py-2 rounded-full transition-all duration-200 ease-in-out text-xs sm:text-sm font-medium
+                  ${activeFilter === null 
+                    ? 'bg-gray-800 text-white shadow-md ring-2 ring-gray-800 ring-offset-1' 
+                    : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 shadow-sm'}
                 `}
-                onClick={() => handleFilterChange(category as ElementCategory)}
-                aria-pressed={activeFilter === category}
+                onClick={() => setActiveFilter(null)}
+                aria-pressed={activeFilter === null}
               >
-                <div className={`w-4 h-4 rounded-sm ${CATEGORY_COLORS[category as ElementCategory].bg}`}></div>
-                <span className="text-sm text-gray-800">{category}</span>
+                Ver Todos
               </button>
-            ))}
+              {Object.keys(CATEGORY_COLORS).map((category) => (
+                <button 
+                  key={category} 
+                  className={`flex items-center gap-2 px-3 py-2 rounded-full transition-all duration-200 ease-in-out text-xs sm:text-sm font-medium
+                    ${activeFilter === category 
+                      ? 'bg-white ring-2 ring-teal-500 ring-offset-1 shadow-md' 
+                      : 'bg-white hover:bg-gray-50 border border-gray-200 shadow-sm opacity-90 hover:opacity-100'}
+                  `}
+                  onClick={() => handleFilterChange(category as ElementCategory)}
+                  aria-pressed={activeFilter === category}
+                >
+                  <span className={`w-3 h-3 rounded-full ${CATEGORY_COLORS[category as ElementCategory].bg} border border-gray-300`}></span>
+                  <span className="text-gray-800">{category}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         
