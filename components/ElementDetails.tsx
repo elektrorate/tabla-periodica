@@ -22,6 +22,18 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  // Prevent body scroll when mobile drawer is open
+  useEffect(() => {
+    if (element && window.innerWidth < 1024) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [element]);
+
   return (
     <>
       {/* Mobile/Tablet Backdrop Overlay */}
@@ -37,11 +49,11 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
       <aside
         className={`
           fixed top-0 right-0 h-full z-50 lg:z-0
-          w-[85vw] sm:w-96 lg:w-80 xl:w-96
+          w-full sm:w-96 lg:w-80 xl:w-96
           bg-white lg:bg-transparent
           lg:static lg:h-auto lg:block
           shadow-2xl lg:shadow-none
-          transform transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1)
+          transform transition-transform duration-300 cubic-bezier(0.4, 0, 0.2, 1)
           ${element ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}
           flex flex-col
         `}
@@ -52,13 +64,13 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
         
         {element && colors ? (
           <div className="flex flex-col h-full lg:h-auto lg:min-h-[600px] bg-white rounded-none lg:rounded-2xl shadow-none lg:shadow-xl border-l lg:border border-gray-200 overflow-hidden">
-            <div className={`p-5 rounded-t-none lg:rounded-t-2xl ${colors.bg} relative`}>
+            <div className={`p-5 rounded-t-none lg:rounded-t-2xl ${colors.bg} relative shrink-0`}>
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 p-1 rounded-full bg-white/20 hover:bg-white/40 text-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500"
+                className="absolute top-4 right-4 p-2 rounded-full bg-white/20 hover:bg-white/40 text-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500"
                 aria-label="Cerrar"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
@@ -68,15 +80,15 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
               </div>
               
               <div className="text-center mt-2 mb-4">
-                <h2 className={`text-6xl font-black tracking-tighter ${colors.text} drop-shadow-sm`}>{element.symbol}</h2>
-                <h3 className="text-2xl font-bold text-gray-800 mt-1">{element.name}</h3>
+                <h2 className={`text-5xl sm:text-6xl font-black tracking-tighter ${colors.text} drop-shadow-sm`}>{element.symbol}</h2>
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mt-1">{element.name}</h3>
                 <div className="inline-block px-3 py-1 mt-2 rounded-full bg-white/30 text-xs font-semibold text-gray-900 backdrop-blur-sm">
                   {element.category}
                 </div>
               </div>
             </div>
 
-            <div className="p-6 space-y-6 text-gray-700 overflow-y-auto flex-grow custom-scrollbar">
+            <div className="p-4 sm:p-6 space-y-6 text-gray-700 overflow-y-auto flex-grow custom-scrollbar overscroll-contain">
               {element.imageUrl && (
                 <div className="w-full aspect-video rounded-lg overflow-hidden bg-gray-100 shadow-inner border border-gray-200">
                   <img 
@@ -87,16 +99,7 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Masa Atómica</h4>
-                  <p className="font-mono text-lg font-medium text-gray-900">{element.atomicMass}</p>
-                </div>
-                <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Posición</h4>
-                  <p className="text-sm font-medium text-gray-900">G: {element.xpos} / P: {element.ypos}</p>
-                </div>
-              </div>
+              {/* Atomic Mass and Position section removed */}
 
               <div>
                 <h4 className="flex items-center gap-2 font-bold text-teal-700 border-b border-teal-100 pb-2 mb-3">
@@ -125,9 +128,9 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
                 })()}
               </div>
 
-               <div className="pt-2">
+               <div className="pt-2 pb-4">
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-3 text-center">Estructura Atómica</h4>
-                <div className="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-b from-gray-50 to-white border border-gray-200 shadow-inner">
+                <div className="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-b from-gray-50 to-white border border-gray-200 shadow-inner touch-none">
                   <iframe
                     key={element.atomicNumber}
                     src={`https://periodictable.com/Elements/${String(element.atomicNumber).padStart(3, '0')}/BohrModel.html`}
@@ -143,7 +146,7 @@ const ElementDetails: React.FC<ElementDetailsProps> = ({ element, onClose }) => 
           </div>
         ) : (
           // Desktop placeholder state
-          <div className="hidden lg:flex flex-col items-center justify-center h-[600px] bg-white/50 rounded-2xl border-2 border-dashed border-gray-300 text-gray-400 p-8 text-center">
+          <div className="hidden lg:flex flex-col items-center justify-center h-[600px] bg-white/50 rounded-2xl border-2 border-dashed border-gray-300 text-gray-400 p-8 text-center sticky top-6">
             <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />

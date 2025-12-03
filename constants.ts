@@ -50,9 +50,24 @@ El plomo es un metal pesado, muy denso y maleable, de bajo punto de fusión y al
 Como materia prima en la cerámica:
 Históricamente se ha introducido como óxido de plomo; hoy casi siempre en fritas plúmbicas. PbO es un fundente muy potente para baja temperatura, da esmaltes extremadamente brillantes y con gran desarrollo de color, pero su uso está muy restringido en piezas en contacto con alimentos por la posible liberación de plomo.`, xpos: 14, ypos: 6 },
   { atomicNumber: 40, symbol: 'Zr', name: 'Circonio', atomicMass: 91.224, category: 'Metal de transición', description: `Descripción del metal:
-El circonio es un metal de transición resistente a la corrosión y de alto punto de fusión, presente en minerales como el circón.
+El circonio es un metal de transición resistente a la corrosión y de alto punto de fusión, presente en minerales como el circón. Su punto de fusión (circonio metálico) es aproximadamente 1855 °C (2128 K).
 Como materia prima en la cerámica:
-Se usa sobre todo como silicato de circonio (ZrSiO4) y óxido de circonio estabilizado. Funciona como opacificante muy estable, produce blancos limpios y aumenta la resistencia mecánica y química del esmalte.`, xpos: 4, ypos: 5 },
+Para qué se usa en cerámica (uso principal)
+Se usa sobre todo como opacificante en esmaltes y engobes. En cristiano: lo añades para que un esmalte deje de ser transparente y se vuelva más “leche”, más blanco, más cubriente. Es el estándar cuando quieres blanco estable a alta temperatura sin jugarte el color.
+
+Funciona como opacificante muy estable, produce blancos limpios y aumenta la resistencia mecánica y química del esmalte.
+
+Qué hace técnicamente en un esmalte
+Aporta una fase muy refractaria (relacionada con ZrO2 en el sistema), así que suele:
+Aumentar la opacidad y el poder cubriente.
+Subir la viscosidad del fundido (el esmalte “corre” menos).
+Bajar un poco el brillo si te pasas de carga (puede tender a satinar o “apagar” el brillo).
+Puede aclarar colores y suavizar manchas, pero también “ensucia” algunos tonos si la carga es alta (por simple dispersión/velado).
+
+Materiales donde lo encuentras
+Circón / Zircon (ZrSiO4): la forma más común en cerámica de taller para opacificar esmaltes y engobes.
+Zirconia / Óxido de circonio (ZrO2): más frecuente en cerámica técnica y refractarios; se usa por su alta resistencia y refractariedad.
+Fritas y esmaltes comerciales opacificados: muchos productos industriales ya lo incorporan para dar blanco y cobertura.`, xpos: 4, ypos: 5 },
   { atomicNumber: 22, symbol: 'Ti', name: 'Titanio', atomicMass: 47.867, category: 'Metal de transición', description: `Descripción del metal:
 El titanio es un metal de transición ligero, resistente a la corrosión y de alta relación resistencia/peso. En la naturaleza aparece como óxidos y titanatos.
 Como materia prima en la cerámica:
@@ -93,4 +108,12 @@ export const CATEGORY_COLORS: Record<ElementCategory, { bg: string; border: stri
   'Metaloide': { bg: 'bg-teal-200', border: 'border-teal-300', text: 'text-teal-900', shadow: 'hover:shadow-teal-300/50' },
   'Metal de transición': { bg: 'bg-red-200', border: 'border-red-300', text: 'text-red-900', shadow: 'hover:shadow-red-300/50' },
   'Otro metal': { bg: 'bg-green-200', border: 'border-green-300', text: 'text-green-900', shadow: 'hover:shadow-green-300/50' },
+};
+
+export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  'Alcalino': 'En cerámica, los óxidos alcalinos (como Na₂O y K₂O, provenientes de feldespatos, cenizas o carbonatos) actúan como fundentes. Bajan la temperatura de fusión de las mezclas de esmaltes y cuerpos cerámicos, facilitando la vitrificación durante la cocción. Son esenciales en esmaltes brillantes y transparentes, pero en exceso pueden causar deformación o pérdida de resistencia. El sodio y el potasio también influyen en la expansión térmica del esmalte, afectando su ajuste al cuerpo cerámico. Se usan en cerámica utilitaria y artística, aunque deben dosificarse con cuidado para evitar defectos como craquelado o escamado.',
+  'Alcalinotérreo': 'Los óxidos alcalinotérreos (como CaO, MgO, provenientes de calcita, dolomita o talco) también funcionan como fundentes, pero más moderados que los alcalinos. Aportan dureza, estabilidad y resistencia química a los esmaltes y cuerpos cerámicos. El óxido de calcio (cal) es común en esmaltes tradicionales y en cuerpos de gres; el óxido de magnesio puede generar acabados satinados o mates. Estos óxidos mejoran la durabilidad del esmalte frente a ácidos y choques térmicos. Son clave en cerámicas de alta temperatura y en formulaciones que buscan un equilibrio entre fusión y resistencia mecánica, como en baldosas o lozas sanitarias.',
+  'Metaloide': 'En cerámica, los metaloides —especialmente el silicio y el boro— son fundamentales. El sílice (SiO₂), presente en cuarzo y arcillas, es el esqueleto estructural de cuerpos cerámicos y esmaltes, aportando rigidez, alta temperatura de fusión y resistencia al choque térmico. El boro (como B₂O₃, en boratos) actúa como fundente suave, usado en esmaltes de baja temperatura (como en cerámica raku o artística). Ambos influyen en la expansión térmica y la transparencia del vidriado. Aunque no son metales, su comportamiento químico permite que los esmaltes se fundan de forma controlada, formando vidrios estables y duraderos sobre la pieza cerámica durante la cocción.',
+  'Metal de transición': 'Los metales de transición (como hierro, cobre, cobalto, manganeso, cromo) son colorantes clave en cerámica. Sus iones generan una amplia gama de colores en esmaltes y cuerpos arcillosos, dependiendo del ambiente de cocción (oxidación o reducción). Por ejemplo, el cobalto da azules intensos, el hierro varía de ámbar a verde o negro, y el cobre puede dar verdes o rojos metalizados (sangre de buey). Además, algunos (como el cromo) estabilizan colores o modifican la textura del esmalte. Su versatilidad y estabilidad a altas temperaturas los hacen indispensables en la cerámica artística, decorativa e industrial.',
+  'Otro metal': 'En cerámica, los “otros metales” —como aluminio, plomo, estaño y zinc— desempeñan roles técnicos distintos. El aluminio (como Al₂O₃ de caolín o feldespato) aporta plasticidad a las arcillas y estabilidad a los esmaltes, evitando su corrida en cocción. El plomo, aunque menos usado hoy por su toxicidad, fue histórico como fundente potente en esmaltes vítreos brillantes. El estaño da opacidad blanca (óxido de estaño como opacificante), y el zinc puede inducir cristalización o tonos amarillentos. Estos metales influyen en la textura, brillo, opacidad y comportamiento térmico, siendo esenciales en formulaciones cerámicas tradicionales y contemporáneas.'
 };
